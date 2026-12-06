@@ -3,7 +3,7 @@ from flask_cors import CORS
 from groq import Groq
 import os
 from dotenv import load_dotenv
-
+          
 # Load the hidden API key from the .env file
 load_dotenv()
 
@@ -16,10 +16,10 @@ client = Groq(api_key=os.environ.get("GROQ_API_KEY"))
 @app.route('/api/chat', methods=['POST'])
 def chat():
     print("🚨 INCOMING REQUEST DETECTED!") # <-- ADD THIS
-    try:
+    try:                               
         data = request.json
         print(f"🧠 Message received: {data.get('messages')}")
-        model = data.get('model', 'llama-3.3-70b-versatile')
+        model = data.get('model', 'openai/gpt-oss-120b')
         messages = data.get('messages', [])
         
         # Call Groq securely from the backend
